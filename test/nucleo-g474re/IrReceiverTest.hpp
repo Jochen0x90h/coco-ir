@@ -40,6 +40,7 @@ struct Drivers {
         //1, // channel 1
         //2, // channel 2
 
+        nvic::Priority::MEDIUM,
         APB1_TIMER_CLOCK}; // TIM3, TIM5
         //APB2_TIMER_CLOCK}; // TIM1
     IrReceiver::Buffer<80> buffer1{ir};

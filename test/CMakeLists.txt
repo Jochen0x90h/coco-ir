@@ -23,6 +23,11 @@ function(board_test TEST BOARD_LIB)
 
         # generate hex file for flashing the target
         if(${CMAKE_CROSSCOMPILING})
+            target_link_options(${NAME}
+                PUBLIC
+                    "LINKER:-T${CMAKE_CURRENT_SOURCE_DIR}/${BOARD}/memory.ld"
+            )
+
             #message("*** Generate Hex for ${NAME} using ${CMAKE_OBJCOPY}")
             add_custom_command(TARGET ${NAME}
                 POST_BUILD
@@ -34,6 +39,7 @@ endfunction()
 
 board_test(IrReceiverTest coco-devboards::emu)
 board_test(IrReceiverTest coco-devboards::nucleo-g431rb)
+board_test(IrReceiverTest coco-devboards::LedControl_g431)
 board_test(IrReceiverTest coco-devboards::nucleo-g474re)
 
 

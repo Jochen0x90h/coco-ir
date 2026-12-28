@@ -35,8 +35,10 @@ public:
     /// @param timerInfo info of timer instance to use
     /// @param inputPin input pin from the IR receiver, must be channel 1 or 2 of a timer
     /// @param timerChannel channel index of the timer, 1 or 2
+    /// @param interruptPriority Interrupt priority
     /// @param timerClock timer clock (e.g. APB1_TIMER_CLOCK or APB2_TIMER_CLOCK, depending on whether the timer is clocked by APB1 or APB2)
-    IrReceiver_TIM(Loop_Queue &loop, const TimerInfo &timerInfo, gpio::Config inputPin, int timerChannel, Hertz<> timerClock);
+    IrReceiver_TIM(Loop_Queue &loop, const TimerInfo &timerInfo, gpio::Config inputPin, int timerChannel,
+        nvic::Priority interruptPriority, Hertz<> timerClock);
 
     /// @brief Destructor
     ///

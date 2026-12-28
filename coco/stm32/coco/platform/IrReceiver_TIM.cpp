@@ -7,8 +7,8 @@ namespace coco {
 
 // IrReceiver_TIM
 
-IrReceiver_TIM::IrReceiver_TIM(Loop_Queue &loop, const TimerInfo &timerInfo, gpio::Config inputPin, int timerChannel,
-    Hertz<> timerClock)
+IrReceiver_TIM::IrReceiver_TIM(Loop_Queue &loop, const TimerInfo &timerInfo, gpio::Config inputPin, int timerChannel, 
+    nvic::Priority interruptPriority, Hertz<> timerClock)
     : BufferDevice(State::READY)
     , loop_(loop)
     , timerIrq_(timerInfo.irq<timer::Irq::CC>())
@@ -25,7 +25,7 @@ IrReceiver_TIM::IrReceiver_TIM(Loop_Queue &loop, const TimerInfo &timerInfo, gpi
         .enableInput2(timer::InputConfig::EDGE_BOTH)
         .setCompare3(240) // 12ms timeout
         .set(timer::Interrupt::CAPTURE1 | timer::Interrupt::COMPARE3, timer::DmaRequest::NONE);
-    nvic::setPriority(timerIrq_, nvic::Priority::MEDIUM); // interrupt gets enabled in first call to start()
+    nvic::setPriority(timerIrq_, interruptPriority); // interrupt gets enabled in first call to start()
 }
 
 IrReceiver_TIM::~IrReceiver_TIM() {
